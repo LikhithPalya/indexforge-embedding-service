@@ -63,6 +63,7 @@ curl http://localhost:8000/health
 ```
 
 Response:
+
 ```json
 {
   "status": "UP",
@@ -79,6 +80,7 @@ curl -X POST http://localhost:8000/api/v1/embed \
 ```
 
 Response:
+
 ```json
 {
   "dimension": 384,
@@ -89,11 +91,13 @@ Response:
 ## Validation
 
 The service rejects:
+
 - `null` text
 - Empty text
 - Whitespace-only text
 
 With HTTP 400 response:
+
 ```json
 {
   "error": "body -> text: Value error, Text must not be null, empty, or whitespace-only"
@@ -129,3 +133,4 @@ curl -X POST http://localhost:8000/api/v1/embed \
 curl -X POST http://localhost:8000/api/v1/embed \
 -H "Content-Type: application/json" \
 -d '{"text":"   "}'
+```
